@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APAVAN DOSAGEM DE CONCRETO - Aplicativo Técnico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a5276, #2e86c1);
+            color: white;
+            padding: 30px 0;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-top: 5px solid;
+        }
+
+        .card-primary {
+            border-color: #2ecc71;
+        }
+
+        .card-secondary {
+            border-color: #e74c3c;
+        }
+
+        .card-tertiary {
+            border-color: #9b59b6;
+        }
+
+        .card-quaternary {
+            border-color: #16a085;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #3498db;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background-color: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #219653;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .result-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .result-unit {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+
+        .result-detail {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .info-box {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 5px solid #3498db;
+        }
+
+        .info-box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 5px solid #f39c12;
+        }
+
+        .warning-box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight {
+            background-color: #fffacd;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .graph-container {
+            position: relative;
+            height: 400px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 4px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            background-color: #f8f9fa;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background-color: white;
+            border-color: #ddd #ddd white #ddd;
+            margin-bottom: -1px;
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .inchamento-visual {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .inchamento-visual {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .visual-step {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .visual-step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #3498db;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .formula-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .formula {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 15px 0;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+
+        .material-icons {
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 30px;
+            gap: 10px;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            transition: background-color 0.3s;
+        }
+
+        .step-dot.active {
+            background-color: #3498db;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3 style="margin-top: 20px;">Gerando Laudo em PDF...</h3>
+            <p>Por favor, aguarde alguns segundos</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-calculator"></i> APAVAN DOSAGEM DE CONCRETO</h1>
+            <p class="subtitle">Aplicativo técnico baseado no manual "Dosagem de Concreto" - Método INT/ABCP</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="app-grid">
+            <!-- Seção de Entrada de Dados -->
+            <div class="card card-primary">
+                <h2 class="section-title"><i class="fas fa-sliders-h"></i> Parâmetros de Entrada</h2>
+                
+                <div class="form-group">
+                    <label for="fck"><i class="fas fa-weight-hanging"></i> Resistência Característica (fck) - MPa</label>
+                    <input type="number" id="fck" value="15" min="10" max="80" step="1">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="condicao"><i class="fas fa-clipboard-check"></i> Condição de Controle</label>
+                        <select id="condicao">
+                            <option value="4.0">A - Controle Rigoroso (sd = 4.0 MPa)</option>
+                            <option value="5.5" selected>B - Controle Intermediário (sd = 5.5 MPa)</option>
+                            <option value="7.0">C - Controle Simples (sd = 7.0 MPa)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cimento"><i class="fas fa-industry"></i> Tipo de Cimento</label>
+                        <select id="cimento">
+                            <option value="CP I" selected>CP I - Cimento Portland Comum</option>
+                            <option value="CP II-E">CP II-E - Com Escória</option>
+                            <option value="CP III">CP III - Alto-Forno</option>
+                            <option value="CP V-ARI">CP V-ARI - Alta Resistência</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dmc"><i class="fas fa-mountain"></i> Diâmetro Máximo do Agregado</label>
+                        <select id="dmc">
+                            <option value="9.5">9.5 mm (Brita 0)</option>
+                            <option value="19">19 mm (Brita 1)</option>
+                            <option value="25" selected>25 mm (Brita 2)</option>
+                            <option value="38">38 mm (Brita 4)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adensamento"><i class="fas fa-tools"></i> Tipo de Adensamento</label>
+                        <select id="adensamento">
+                            <option value="moderado" selected>Moderado (Vibração)</option>
+                            <option value="energico">Enérgico</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="umidade"><i class="fas fa-tint"></i> Umidade da Areia (%)</label>
+                        <input type="number" id="umidade" value="4" min="0" max="15" step="0.5">
+                        <small style="color: #666; display: block; margin-top: 5px;">Medir com speedy ou estufa</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="inchamento"><i class="fas fa-expand-arrows-alt"></i> Inchamento da Areia (%)</label>
+                        <input type="number" id="inchamento" value="27" min="0" max="50" step="1">
+                        <small style="color: #666; display: block; margin-top: 5px;">Calculado da umidade</small>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="obraNome"><i class="fas fa-building"></i> Nome da Obra</label>
+                    <input type="text" id="obraNome" value="Edifício Residencial Sol Nascente" placeholder="Digite o nome da obra">
+                </div>
+                
+                <button class="btn btn-primary" id="calcular">
+                    <i class="fas fa-calculator"></i> CALCULAR DOSAGEM
+                </button>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle"></i> Sobre o Inchamento da Areia</h4>
+                    <p>O <span class="highlight">inchamento da areia</span> está diretamente relacionado à sua <span class="highlight">umidade</span>. Água forma películas entre os grãos, aumentando o volume. No exemplo do PDF, com 4% de umidade, o inchamento é de 27%!</p>
+                </div>
+            </div>
+            
+            <!-- Seção de Resultados -->
+            <div class="card card-secondary">
+                <div class="tabs">
+                    <div class="tab active" data-tab="results">Resultados</div>
+                    <div class="tab" data-tab="traco">Traço</div>
+                    <div class="tab" data-tab="correcao">Correções</div>
+                </div>
+                
+                <!-- Resultados Principais -->
+                <div id="results-tab" class="tab-content active">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Resultados da Dosagem</h2>
+                    
+                    <div class="result-card">
+                        <div class="result-title"><i class="fas fa-bolt"></i> Resistência de Dosagem (fcj)</div>
+                        <div class="result-value">24.1 <span class="result-unit">MPa</span></div>
+                        <div class="result-detail">fck + 1.65 × sd = 15 + 1.65 × 5.5</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title"><i class="fas fa-tint"></i> Fator Água/Cimento (a/c)</div>
+                        <div class="result-value">0.60 <span class="result-unit">l/kg</span></div>
+                        <div class="result-detail">Da Curva de Abrams para fcj = 24.1 MPa</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title"><i class="fas fa-weight"></i> Consumo de Cimento</div>
+                        <div class="result-value">306.85 <span class="result-unit">kg/m³</span></div>
+                        <div class="result-detail">Para 1 m³ de concreto fresco</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title"><i class="fas fa-balance-scale"></i> Densidade do Concreto</div>
+                        <div class="result-value">2350 <span class="result-unit">kg/m³</span></div>
+                        <div class="result-detail">Soma de todos os materiais</div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="gerarPdf">
+                            <i class="fas fa-file-pdf"></i> GERAR LAUDO PDF
+                        </button>
+                        <button class="btn btn-warning" id="mostrarGrafico">
+                            <i class="fas fa-chart-bar"></i> VER GRÁFICO
+                        </button>
+                    </div>
+                    
+                    <div class="alert alert-success" id="successAlert">
+                        <i class="fas fa-check-circle"></i> <strong>Sucesso!</strong> Dosagem calculada e laudo gerado.
+                    </div>
+                </div>
+                
+                <!-- Traço Detalhado -->
+                <div id="traco-tab" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-ruler-combined"></i> Traço Detalhado</h2>
+                    
+                    <h3>Traço Unitário em Peso Seco (TUPS)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cimento</th>
+                                <th>Areia</th>
+                                <th>Brita I</th>
+                                <th>Brita II</th>
+                                <th>Água/Cimento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>3.02</td>
+                                <td>1.52</td>
+                                <td>1.52</td>
+                                <td>0.60</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Materiais por m³ de Concreto</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Peso (kg)</th>
+                                <th>Volume (L)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cimento</td>
+                                <td>306.85</td>
+                                <td>98.98</td>
+                            </tr>
+                            <tr>
+                                <td>Areia (seca)</td>
+                                <td>926.69</td>
+                                <td>357.80</td>
+                            </tr>
+                            <tr>
+                                <td>Brita I</td>
+                                <td>466.41</td>
+                                <td>172.74</td>
+                            </tr>
+                            <tr>
+                                <td>Brita II</td>
+                                <td>466.41</td>
+                                <td>171.47</td>
+                            </tr>
+                            <tr>
+                                <td>Água</td>
+                                <td>184.11</td>
+                                <td>184.11</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Correções para Umidade -->
+                <div id="correcao-tab" class="tab-content">
+                    <h2 class="section-title"><i class="fas fa-adjust"></i> Correções para Umidade</h2>
+                    
+                    <div class="warning-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Atenção: Erro Comum!</h4>
+                        <p>Usar areia úmida sem corrigir o traço resulta em:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Menos areia seca</strong> que o necessário</li>
+                            <li><strong>Mais água</strong> no concreto</li>
+                            <li><strong>Concreto mais fraco</strong> que o projetado</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <h4><i class="fas fa-calculator"></i> Fórmulas de Correção</h4>
+                        <div class="formula">
+                            Areia úmida = Areia seca × (100 + h) / 100
+                        </div>
+                        <div class="formula">
+                            Água corrigida = a/c - (Areia úmida - Areia seca)
+                        </div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-title"><i class="fas fa-tint"></i> Correção para Umidade 4%</div>
+                        <div class="result-value">0.48 <span class="result-unit">l/kg cimento</span></div>
+                        <div class="result-detail">Original: 0.60 l/kg | Redução: 20%</div>
+                    </div>
+                    
+                    <h3>Para 1 saco de cimento (50 kg):</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Quantidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Areia úmida (4%)</td>
+                                <td>157.0 kg</td>
+                            </tr>
+                            <tr>
+                                <td>Água corrigida</td>
+                                <td>24.0 L</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção do Gráfico de Abrams -->
+        <div class="card card-tertiary">
+            <h2 class="section-title"><i class="fas fa-chart-area"></i> Curva de Abrams</h2>
+            <p>Relação entre resistência do concreto (fcj) e relação água/cimento (a/c)</p>
+            
+            <div class="graph-container">
+                <canvas id="curvaAbrams"></canvas>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #3498db;"></div>
+                    <span>CP I - Cimento Portland Comum</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #2ecc71;"></div>
+                    <span>CP III - Alto-Forno</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #e74c3c;"></div>
+                    <span>CP V-ARI - Alta Resistência</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #ff0000;"></div>
+                    <span>Ponto Calculado</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção de Inchamento da Areia -->
+        <div class="card card-quaternary">
+            <h2 class="section-title"><i class="fas fa-arrows-alt-v"></i> Umidade vs Inchamento da Areia</h2>
+            <p>Explicação detalhada da relação física entre umidade e aumento de volume</p>
+            
+            <div class="step-indicator">
+                <div class="step-dot active" data-step="1"></div>
+                <div class="step-dot" data-step="2"></div>
+                <div class="step-dot" data-step="3"></div>
+                <div class="step-dot" data-step="4"></div>
+            </div>
+            
+            <div class="inchamento-visual">
+                <div class="visual-step">
+                    <div class="step-icon">🏜️</div>
+                    <div class="step-title">Areia SECA (0%)</div>
+                    <div class="step-desc">Grãos compactados, volume mínimo</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">💧</div>
+                    <div class="step-title">Pouca Umidade (1-3%)</div>
+                    <div class="step-desc">Películas de água afastam os grãos</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">📈</div>
+                    <div class="step-title">Umidade Crítica (~4%)</div>
+                    <div class="step-desc">Máximo afastamento → Inchamento máximo (27%)</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">📉</div>
+                    <div class="step-title">Alta Umidade (>4%)</div>
+                    <div class="step-desc">Água lubrifica → Recompactação</div>
+                </div>
+            </div>
+            
+            <div class="graph-container">
+                <canvas id="graficoInchamento"></canvas>
+            </div>
+            
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-circle"></i> Consequência Prática na Obra</h4>
+                <p><strong>Se você medir areia úmida (4%) por VOLUME sem corrigir:</strong></p>
+                <div class="formula-box">
+                    <p>1 m³ de areia úmida (4%) = apenas 0.787 m³ de areia seca</p>
+                    <p><strong>ERRO:</strong> 21.3% MENOS areia seca do que necessário!</p>
+                </div>
+                <p><strong>Resultado:</strong> Concreto mais fraco, menos durável!</p>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-book"></i> Dados do PDF Original (Páginas 20-21)</h4>
+                <p>A tabela experimental mostra claramente a relação:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Umidade (%)</th>
+                            <th>Inchamento (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>27</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>15</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 15px;"><strong>Conclusão:</strong> A areia com 4% de umidade ocupa 27% MAIS VOLUME que a areia seca!</p>
+            </div>
+            
+            <div class="formula-box">
+                <h4><i class="fas fa-calculator"></i> Fórmulas do PDF</h4>
+                <div class="formula">
+                    Coeficiente de Inchamento = Vh / Vs
+                </div>
+                <div class="formula">
+                    % Inchamento = [(Vh - Vs) / Vs] × 100
+                </div>
+                <p style="margin-top: 15px;"><strong>Onde:</strong></p>
+                <ul>
+                    <li><strong>Vh</strong> = Volume da areia úmida</li>
+                    <li><strong>Vs</strong> = Volume da areia seca</li>
+                    <li>Para umidade 4%, Vh = 1.27 × Vs</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Seção Final -->
+        <div class="card">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Metodologia Técnica</h2>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-book-open"></i> Baseado no Manual "Dosagem de Concreto"</h4>
+                <p><strong>Autor:</strong> </p>
+                <p><strong>Coautor:</strong> </p>
+                <p><strong>Método:</strong> INT/ABCP com correções para umidade e inchamento</p>
+            </div>
+            
+            <h3>Passos do Cálculo:</h3>
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot active"></div>
+                <div class="step-dot active"></div>
+            </div>
+            
+            <div class="inchamento-visual">
+                <div class="visual-step">
+                    <div class="step-icon">1️⃣</div>
+                    <div class="step-title">fcj = fck + 1.65 × sd</div>
+                    <div class="step-desc">Resistência de dosagem</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">2️⃣</div>
+                    <div class="step-title">a/c da Curva de Abrams</div>
+                    <div class="step-desc">Para fcj e tipo de cimento</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">3️⃣</div>
+                    <div class="step-title">A% da Tabela IV</div>
+                    <div class="step-desc">Relação água/mistura seca</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">4️⃣</div>
+                    <div class="step-title">M = (a/c × 100 / A%) - 1</div>
+                    <div class="step-desc">Relação agregados/cimento</div>
+                </div>
+                
+                <div class="visual-step">
+                    <div class="step-icon">5️⃣</div>
+                    <div class="step-title">Correção Umidade</div>
+                    <div class="step-desc">Ajuste de água e areia</div>
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-primary" id="reiniciar">
+                    <i class="fas fa-redo"></i> REINICIAR CÁLCULO
+                </button>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i> IMPRIMIR
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p><strong>DOSAGEM DE CONCRETO - Aplicativo Técnico</strong></p>
+            <p>Baseado no manual original de Idercio França das Neves e Ernesto Sperandio Neto</p>
+            <p>© 2023 - Para uso em obras de engenharia civil</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variáveis globais
+        let chartAbrams = null;
+        let chartInchamento = null;
+        let dosagemData = {};
+        
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar eventos
+            document.getElementById('calcular').addEventListener('click', calcularDosagem);
+            document.getElementById('gerarPdf').addEventListener('click', gerarPDF);
+            document.getElementById('mostrarGrafico').addEventListener('click', mostrarGrafico);
+            document.getElementById('reiniciar').addEventListener('click', reiniciarCalculo);
+            
+            // Configurar tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remover classe active de todas as tabs
+                    document.querySelectorAll('.tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // Adicionar classe active na tab clicada
+                    this.classList.add('active');
+                    
+                    // Esconder todos os conteúdos
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Mostrar o conteúdo correspondente
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Configurar passo a passo do inchamento
+            document.querySelectorAll('.step-dot').forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    // Atualizar dots ativos
+                    document.querySelectorAll('.step-dot').forEach((d, i) => {
+                        if (i <= index) {
+                            d.classList.add('active');
+                        } else {
+                            d.classList.remove('active');
+                        }
+                    });
+                    
+                    // Destacar step correspondente
+                    document.querySelectorAll('.visual-step').forEach((step, i) => {
+                        if (i === index) {
+                            step.style.transform = 'translateY(-10px)';
+                            step.style.boxShadow = '0 10px 20px rgba(0,0,0,0.15)';
+                        } else {
+                            step.style.transform = 'translateY(0)';
+                            step.style.boxShadow = '0 3px 10px rgba(0,0,0,0.08)';
+                        }
+                    });
+                });
+            });
+            
+            // Criar gráficos iniciais
+            criarGraficoAbrams();
+            criarGraficoInchamento();
+            
+            // Calcular dosagem inicial
+            calcularDosagem();
+        });
+        
+        // Tabelas de referência
+        const tabelaApercent = {
+            "9.5": { moderado: 10.5, energico: 9.5, manual: 11.5 },
+            "19": { moderado: 9.0, energico: 8.0, manual: 10.0 },
+            "25": { moderado: 8.5, energico: 7.5, manual: 9.5 },
+            "38": { moderado: 8.0, energico: 7.0, manual: 9.0 }
+        };
+        
+        const tabelaAr = {
+            "9.5": 3.5,
+            "19": 2.5,
+            "25": 1.5,
+            "38": 1.0
+        };
+        
+        // Criar gráfico da Curva de Abrams
+        function criarGraficoAbrams() {
+            const ctx = document.getElementById('curvaAbrams').getContext('2d');
+            
+            // Dados para diferentes cimentos
+            const a_cValues = Array.from({length: 13}, (_, i) => 0.3 + i * 0.05);
+            
+            // Função para calcular resistência
+            function calcularResistencia(a_c, tipo) {
+                const params = {
+                    "CP I": { K: 14.5, n: 1.3 },
+                    "CP III": { K: 16.0, n: 1.25 },
+                    "CP V-ARI": { K: 18.0, n: 1.4 }
+                }[tipo] || { K: 14.5, n: 1.3 };
+                
+                return params.K / Math.pow(a_c, params.n);
+            }
+            
+            // Criar datasets
+            const datasets = [
+                {
+                    label: 'CP I - Cimento Portland Comum',
+                    data: a_cValues.map(x => ({x, y: calcularResistencia(x, "CP I")})),
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    borderWidth: 3,
+                    fill: false,
+                    tension: 0.3
+                },
+                {
+                    label: 'CP III - Alto-Forno',
+                    data: a_cValues.map(x => ({x, y: calcularResistencia(x, "CP III")})),
+                    borderColor: '#2ecc71',
+                    backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                    borderWidth: 3,
+                    fill: false,
+                    tension: 0.3
+                },
+                {
+                    label: 'CP V-ARI - Alta Resistência',
+                    data: a_cValues.map(x => ({x, y: calcularResistencia(x, "CP V-ARI")})),
+                    borderColor: '#e74c3c',
+                    backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                    borderWidth: 3,
+                    fill: false,
+                    tension: 0.3
+                },
+                {
+                    label: 'Ponto Calculado',
+                    data: [{x: 0.60, y: 24.1}],
+                    backgroundColor: '#ff0000',
+                    borderColor: '#ff0000',
+                    pointRadius: 10,
+                    pointHoverRadius: 15,
+                    showLine: false
+                }
+            ];
+            
+            chartAbrams = new Chart(ctx, {
+                type: 'line',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.dataset.label === 'Ponto Calculado') {
+                                        return `a/c = 0.60, fcj = 24.1 MPa`;
+                                    }
+                                    return `${context.dataset.label}: a/c = ${context.parsed.x.toFixed(2)}, fcj = ${context.parsed.y.toFixed(1)} MPa`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: 'Relação Água/Cimento (a/c)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            min: 0.3,
+                            max: 0.9,
+                            ticks: { stepSize: 0.05 },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Resistência (fcj) - MPa',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            min: 10,
+                            max: 60,
+                            ticks: { stepSize: 5 },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Criar gráfico de inchamento
+        function criarGraficoInchamento() {
+            const ctx = document.getElementById('graficoInchamento').getContext('2d');
+            
+            // Dados do PDF (página 20)
+            const dados = [
+                {x: 0, y: 0},
+                {x: 0.5, y: 7},
+                {x: 1.0, y: 12},
+                {x: 2.0, y: 18},
+                {x: 3.0, y: 22},
+                {x: 4.0, y: 27},
+                {x: 5.0, y: 24},
+                {x: 7.0, y: 26},
+                {x: 9.0, y: 24},
+                {x: 12.0, y: 15}
+            ];
+            
+            chartInchamento = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [{
+                        label: 'Inchamento da Areia',
+                        data: dados,
+                        borderColor: '#16a085',
+                        backgroundColor: 'rgba(22, 160, 133, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#16a085',
+                        pointRadius: 6,
+                        pointHoverRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Relação entre Umidade e Inchamento da Areia',
+                            font: { size: 16, weight: 'bold' }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Umidade: ${context.parsed.x}% | Inchamento: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: 'Umidade da Areia (%)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            min: 0,
+                            max: 13,
+                            ticks: { stepSize: 1 },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Inchamento (%)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            min: 0,
+                            max: 30,
+                            ticks: { stepSize: 5 },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Calcular dosagem
+        function calcularDosagem() {
+            try {
+                // Obter valores
+                const fck = parseFloat(document.getElementById('fck').value);
+                const sd = parseFloat(document.getElementById('condicao').value);
+                const tipoCimento = document.getElementById('cimento').value;
+                const dmc = document.getElementById('dmc').value;
+                const tipoAdensamento = document.getElementById('adensamento').value;
+                const umidade = parseFloat(document.getElementById('umidade').value);
+                const inchamento = parseFloat(document.getElementById('inchamento').value);
+                const obraNome = document.getElementById('obraNome').value;
+                
+                // Calcular fcj
+                const fcj = fck + 1.65 * sd;
+                
+                // Determinar a/c (simplificado)
+                const a_c = Math.max(0.4, Math.min(0.7, 0.85 - (fcj - 15) * 0.01));
+                
+                // Determinar A% e ar
+                const Apercent = tabelaApercent[dmc][tipoAdensamento];
+                const arIncorporado = tabelaAr[dmc];
+                
+                // Calcular M
+                const M = (a_c * 100 / Apercent) - 1;
+                
+                // Composição dos agregados
+                const percentAreia = 50;
+                const percentBritas = 50;
+                const percentBritaI = 50;
+                const percentBritaII = 50;
+                
+                // Calcular TUPS
+                const areiaTUPS = M * percentAreia / 100;
+                const britasTUPS = M * percentBritas / 100;
+                const britaITUPS = britasTUPS * percentBritaI / 100;
+                const britaIITUPS = britasTUPS * percentBritaII / 100;
+                
+                // Parâmetros dos materiais
+                const deltaCimento = 3.10;
+                const deltaAreia = 2.59;
+                const deltaBritaI = 2.70;
+                const deltaBritaII = 2.72;
+                const deltaAgua = 1.00;
+                
+                // Volume de ar
+                const volumeAr = arIncorporado / 100 * 1000;
+                
+                // Consumo teórico de cimento
+                const CT = (1000 - volumeAr) / (1/deltaCimento + areiaTUPS/deltaAreia + britaITUPS/deltaBritaI + britaIITUPS/deltaBritaII + a_c/deltaAgua);
+                
+                // Pesos dos materiais
+                const pesoCimento = CT;
+                const pesoAreiaSeca = CT * areiaTUPS;
+                const pesoBritaI = CT * britaITUPS;
+                const pesoBritaII = CT * britaIITUPS;
+                const pesoAgua = CT * a_c;
+                
+                // Volumes absolutos
+                const volAbsCimento = pesoCimento / deltaCimento;
+                const volAbsAreia = pesoAreiaSeca / deltaAreia;
+                const volAbsBritaI = pesoBritaI / deltaBritaI;
+                const volAbsBritaII = pesoBritaII / deltaBritaII;
+                const volAbsAgua = pesoAgua / deltaAgua;
+                
+                // Densidade
+                const densidadeConcreto = pesoCimento + pesoAreiaSeca + pesoBritaI + pesoBritaII + pesoAgua;
+                
+                // Correção para umidade
+                const areiaUmidaTUPS = areiaTUPS * (100 + umidade) / 100;
+                const aguaCorrigida = a_c - (areiaUmidaTUPS - areiaTUPS);
+                
+                // Armazenar dados
+                dosagemData = {
+                    fck, sd, tipoCimento, dmc, tipoAdensamento, umidade, inchamento, obraNome,
+                    fcj, a_c, Apercent, arIncorporado, M, areiaTUPS, britaITUPS, britaIITUPS,
+                    CT, pesoCimento, pesoAreiaSeca, pesoBritaI, pesoBritaII, pesoAgua,
+                    volAbsCimento, volAbsAreia, volAbsBritaI, volAbsBritaII, volAbsAgua,
+                    densidadeConcreto, areiaUmidaTUPS, aguaCorrigida
+                };
+                
+                // Atualizar interface
+                atualizarInterface();
+                
+                // Atualizar gráfico de Abrams
+                atualizarGraficoAbrams(a_c, fcj);
+                
+                // Mostrar mensagem de sucesso
+                mostrarMensagem('Dosagem calculada com sucesso!', 'success');
+                
+            } catch (error) {
+                console.error('Erro no cálculo:', error);
+                mostrarMensagem('Erro ao calcular dosagem. Verifique os dados.', 'error');
+            }
+        }
+        
+        // Atualizar interface
+        function atualizarInterface() {
+            const d = dosagemData;
+            
+            // Atualizar resultados principais
+            document.querySelector('#results-tab .result-card:nth-child(1) .result-value').innerHTML = 
+                `${d.fcj.toFixed(1)} <span class="result-unit">MPa</span>`;
+            document.querySelector('#results-tab .result-card:nth-child(1) .result-detail').innerHTML = 
+                `fck + 1.65 × sd = ${d.fck} + 1.65 × ${d.sd}`;
+            
+            document.querySelector('#results-tab .result-card:nth-child(2) .result-value').innerHTML = 
+                `${d.a_c.toFixed(2)} <span class="result-unit">l/kg</span>`;
+            document.querySelector('#results-tab .result-card:nth-child(2) .result-detail').innerHTML = 
+                `Da Curva de Abrams para fcj = ${d.fcj.toFixed(1)} MPa`;
+            
+            document.querySelector('#results-tab .result-card:nth-child(3) .result-value').innerHTML = 
+                `${d.CT.toFixed(2)} <span class="result-unit">kg/m³</span>`;
+            
+            document.querySelector('#results-tab .result-card:nth-child(4) .result-value').innerHTML = 
+                `${d.densidadeConcreto.toFixed(0)} <span class="result-unit">kg/m³</span>`;
+            
+            // Atualizar tabela do traço
+            document.querySelector('#traco-tab table:nth-child(2) tbody tr td:nth-child(1)').textContent = '1';
+            document.querySelector('#traco-tab table:nth-child(2) tbody tr td:nth-child(2)').textContent = d.areiaTUPS.toFixed(2);
+            document.querySelector('#traco-tab table:nth-child(2) tbody tr td:nth-child(3)').textContent = d.britaITUPS.toFixed(2);
+            document.querySelector('#traco-tab table:nth-child(2) tbody tr td:nth-child(4)').textContent = d.britaIITUPS.toFixed(2);
+            document.querySelector('#traco-tab table:nth-child(2) tbody tr td:nth-child(5)').textContent = d.a_c.toFixed(2);
+            
+            // Atualizar tabela de materiais
+            document.querySelector('#traco-tab table:nth-child(4) tbody tr:nth-child(1) td:nth-child(2)').textContent = d.pesoCimento.toFixed(2);
+            document.querySelector('#traco-tab table:nth-child(4) tbody tr:nth-child(1) td:nth-child(3)').textContent = d.volAbsCimento.toFixed(2);
+            
+            document.querySelector('#traco-tab table:nth-child(4) tbody tr:nth-child(2) td:nth-child(2)').textContent = d.pesoAreiaSeca.toFixed(2);
+            document.querySelector('#traco-tab table:nth-child(4) tbody tr:nth-child(2) td:nth-child(3)').textContent = d.volAbsAreia.toFixed(2);
+            
+            // Atualizar correções
+            document.querySelector('#correcao-tab .result-card .result-value').innerHTML = 
+                `${d.aguaCorrigida.toFixed(2)} <span class="result-unit">l/kg cimento</span>`;
+            document.querySelector('#correcao-tab .result-card .result-detail').innerHTML = 
+                `Original: ${d.a_c.toFixed(2)} l/kg | Redução: ${((1 - d.aguaCorrigida/d.a_c)*100).toFixed(1)}%`;
+            
+            document.querySelector('#correcao-tab table:nth-child(4) tbody tr:nth-child(1) td:nth-child(2)').textContent = 
+                `${(d.areiaUmidaTUPS * 50).toFixed(1)} kg`;
+            document.querySelector('#correcao-tab table:nth-child(4) tbody tr:nth-child(2) td:nth-child(2)').textContent = 
+                `${(d.aguaCorrigida * 50).toFixed(1)} L`;
+        }
+        
+        // Atualizar gráfico de Abrams
+        function atualizarGraficoAbrams(a_c, fcj) {
+            if (chartAbrams) {
+                chartAbrams.data.datasets[3].data = [{x: a_c, y: fcj}];
+                chartAbrams.update();
+            }
+        }
+        
+        // Gerar PDF
+        function gerarPDF() {
+            if (Object.keys(dosagemData).length === 0) {
+                mostrarMensagem('Calcule uma dosagem primeiro!', 'error');
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            // Simular geração de PDF (em produção, usar biblioteca jsPDF)
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                
+                // Criar conteúdo do PDF simulado
+                const d = dosagemData;
+                const dataAtual = new Date().toLocaleDateString('pt-BR');
+                
+                const conteudoPDF = `
+                    <h2>LAUDO DE DOSAGEM DE CONCRETO</h2>
+                    <p><strong>Obra:</strong> ${d.obraNome}</p>
+                    <p><strong>Data:</strong> ${dataAtual}</p>
+                    <hr>
+                    
+                    <h3>PARÂMETROS DE ENTRADA</h3>
+                    <ul>
+                        <li>fck: ${d.fck} MPa</li>
+                        <li>Tipo de cimento: ${d.tipoCimento}</li>
+                        <li>Diâmetro máximo agregado: ${d.dmc} mm</li>
+                        <li>Umidade da areia: ${d.umidade}%</li>
+                        <li>Inchamento da areia: ${d.inchamento}%</li>
+                    </ul>
+                    
+                    <h3>RESULTADOS</h3>
+                    <ul>
+                        <li>fcj: ${d.fcj.toFixed(1)} MPa</li>
+                        <li>a/c: ${d.a_c.toFixed(2)}</li>
+                        <li>Consumo cimento: ${d.CT.toFixed(2)} kg/m³</li>
+                        <li>Densidade: ${d.densidadeConcreto.toFixed(0)} kg/m³</li>
+                    </ul>
+                    
+                    <h3>TRAÇO (TUPS)</h3>
+                    <p>Cimento : Areia : Brita I : Brita II : Água/Cimento</p>
+                    <p>1 : ${d.areiaTUPS.toFixed(2)} : ${d.britaITUPS.toFixed(2)} : ${d.britaIITUPS.toFixed(2)} : ${d.a_c.toFixed(2)}</p>
+                    
+                    <h3>CORREÇÃO PARA UMIDADE ${d.umidade}%</h3>
+                    <p>Água corrigida: ${d.aguaCorrigida.toFixed(2)} l/kg cimento</p>
+                    <p>Para 1 saco (50 kg): Areia úmida = ${(d.areiaUmidaTUPS * 50).toFixed(1)} kg, Água = ${(d.aguaCorrigida * 50).toFixed(1)} L</p>
+                `;
+                
+                // Em produção real, aqui geraria o PDF com jsPDF
+                // Para demonstração, vamos apenas mostrar alerta
+                mostrarMensagem(`Laudo da obra "${d.obraNome}" gerado com sucesso! Em versão completa, seria baixado um PDF.`, 'success');
+                
+            }, 2000);
+        }
+        
+        // Mostrar gráfico em tela cheia (simulação)
+        function mostrarGrafico() {
+            const canvas = document.getElementById('curvaAbrams');
+            canvas.style.width = '100%';
+            canvas.style.height = '500px';
+            chartAbrams.resize();
+            
+            mostrarMensagem('Gráfico ampliado. Role para visualizar.', 'success');
+        }
+        
+        // Reiniciar cálculo
+        function reiniciarCalculo() {
+            document.getElementById('fck').value = '15';
+            document.getElementById('condicao').selectedIndex = 1;
+            document.getElementById('cimento').selectedIndex = 0;
+            document.getElementById('dmc').selectedIndex = 2;
+            document.getElementById('adensamento').selectedIndex = 0;
+            document.getElementById('umidade').value = '4';
+            document.getElementById('inchamento').value = '27';
+            document.getElementById('obraNome').value = 'Edifício Residencial Sol Nascente';
+            
+            calcularDosagem();
+            mostrarMensagem('Cálculos reiniciados com valores padrão.', 'success');
+        }
+        
+        // Mostrar mensagens
+        function mostrarMensagem(texto, tipo) {
+            const alert = document.getElementById('successAlert');
+            alert.textContent = texto;
+            alert.className = `alert alert-${tipo}`;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
